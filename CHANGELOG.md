@@ -22,6 +22,9 @@
 
 ### 調整
 
+- `Premiere Pro Production Tools` 的分類縮圖與專案封面改為正面、置中的實際工具視窗，完整保留大部分介面；幾何元素退為低對比背景，不再旋轉或過度裁切主畫面。
+- `Clair de Lune` 專案頁替換為 `圖片製作/Clair de Lune` 中最新的封面版本。
+- 所有專案卡片的短說明補齊 English、한국어與繁體中文翻譯，切換語言時會與專案名稱區塊同步更新。
 - `Concept Art Studies` 的封面與分類縮圖改為 `SELECTED IMAGE · 04`。
 - Premiere Pro Production Tools 封面與縮圖改為實際 JSX Runner 視窗結合幾何介面裝飾。
 - Rolls-Royce AI Brand Film 的 JSON、prompt 與 keyframe 改為可放大，並補充各階段在 coverage workflow 中的用途。
@@ -42,6 +45,7 @@
 ### 修正
 
 - 修正 Port 5176 被舊開發行程占用時，圖片網址錯誤回傳 HTML、導致素材顯示 offline 的問題。
+- 新增 Vercel 部署忽略規則，避免上傳 `.git`、`node_modules`、本地 build 與維護腳本。
 
 ## 2026-07-19
 
