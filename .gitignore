@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+._*
+
+# Local source material and generated working files are not part of the deployed site.
+ClaudPdftmp/
+job-applications/
+output/
+tmp/
+portfolio-pdf/
+圖片製作/
+*.pdf
+
+.vercel/
+*.log
