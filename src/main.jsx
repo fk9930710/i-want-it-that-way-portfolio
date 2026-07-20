@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { applyLocale, localeLabels, localeNames } from "./i18n";
-import "./styles.css?v=20260720-6";
+import "./styles.css?v=20260720-7";
 
 const sections = [
   { slug: "best", label: "BEST SELECTION", no: "00", text: "先看最能代表我的四個核心專案。", visual: "blue" },

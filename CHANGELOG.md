@@ -7,6 +7,7 @@
 - Changed the AI Concept Design listing thumbnail to the Kurosawa-style scene.
 - Aligned the three costume / prop design images to the top of their gallery frames so the silhouettes and upper-body designs remain visible.
 - Increased navigation, metadata, captions, project notes, interface labels, and other small supporting text to a readable size of roughly 10pt or larger.
+- Fixed the homepage interface grid by pinning the header, tool rail, category canvas, and timeline to explicit rows and columns.
 
 本檔案記錄作品集網站的重要內容、設計與功能變更。
 
