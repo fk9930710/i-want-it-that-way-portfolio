@@ -6,6 +6,8 @@
 
 ### 新增
 
+- About 頁加入出生日期與地點、東國大學影像大學院學歷、Grass Jelly／Moonshine Studio 實習經歷，以及 TOEIC Gold Certificate／TOPIK Level 4 資訊；三種語言同步更新。
+- Graphic Studies 新增簡潔的時間軸式封面與分類縮圖，以三段作品畫格呈現 2023—2025 的平面研究。
 - 新增 `BEST SELECTION` 分類，依序收錄 OpenCanvas、MARK、BITE BACK 與 M Mission。
 - 新增繁體中文正式語言選項，與 English、한국어 共用可保存的語言切換機制。
 - `AI Post Production` 加入 `Mark_vfx.mp4` 自架播放器，並以影片畫格更新封面與縮圖。
@@ -22,6 +24,9 @@
 
 ### 調整
 
+- About 頁移除舊的幾何背景與 `I BUILD WHAT THE IMAGE NEEDS.`，改成照片和基本資訊並列；右側定位文字移除多餘主詞。
+- 首頁移除 `I CREATE IMAGES, BUILD TOOLS, AND TELL STORIES.`，保留正常尺寸的核心介紹，並重新限制 `I WANT IT THAT WAY` 字級以避免被容器裁切。
+- 重新同步 `portfolio-data/source-pdf/extracted-images` 的校色版本，更新網站中由 PDF 來源建立的專案圖片；TIFF 來源轉為 sRGB PNG，避免再次產生 CMYK 色差。
 - `Premiere Pro Production Tools` 的分類縮圖與專案封面改為正面、置中的實際工具視窗，完整保留大部分介面；幾何元素退為低對比背景，不再旋轉或過度裁切主畫面。
 - `Clair de Lune` 專案頁替換為 `圖片製作/Clair de Lune` 中最新的封面版本。
 - 所有專案卡片的短說明補齊 English、한국어與繁體中文翻譯，切換語言時會與專案名稱區塊同步更新。
