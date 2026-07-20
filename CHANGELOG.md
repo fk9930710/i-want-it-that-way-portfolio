@@ -46,6 +46,7 @@
 
 - 修正 Port 5176 被舊開發行程占用時，圖片網址錯誤回傳 HTML、導致素材顯示 offline 的問題。
 - 新增 Vercel 部署忽略規則，避免上傳 `.git`、`node_modules`、本地 build 與維護腳本。
+- 新增 Vercel SPA rewrite，讓分類頁與個別專案網址能直接開啟或重新整理，不會回傳 404。
 
 ## 2026-07-19
 
