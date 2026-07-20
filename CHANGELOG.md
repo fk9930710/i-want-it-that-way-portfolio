@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-07-20 — Homepage interface and readability
+
+- Confirmed that the deployable website lives in the standalone `i-want-it-that-way-portfolio` subproject rather than the outer portfolio-data workspace.
+- Rebuilt the homepage category area as a restrained portfolio interface with a view rail, status bar, six clear category panels, and a monochrome timeline.
+- Changed the AI Concept Design listing thumbnail to the Kurosawa-style scene.
+- Aligned the three costume / prop design images to the top of their gallery frames so the silhouettes and upper-body designs remain visible.
+- Increased navigation, metadata, captions, project notes, interface labels, and other small supporting text to a readable size of roughly 10pt or larger.
+
 本檔案記錄作品集網站的重要內容、設計與功能變更。
 
 ## 2026-07-20

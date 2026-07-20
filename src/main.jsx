@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { applyLocale, localeLabels, localeNames } from "./i18n";
-import "./styles.css?v=20260720-5";
+import "./styles.css?v=20260720-6";
 
 const sections = [
   { slug: "best", label: "BEST SELECTION", no: "00", text: "先看最能代表我的四個核心專案。", visual: "blue" },
@@ -18,7 +18,7 @@ const projects = [
   { id: "opencanvas", order: 3, bestOrder: 1, no: "03", title: "OpenCanvas", note: "I let AI draw, layer, and animate on a pixel canvas.", description: "OpenCanvas 是一個讓 AI 直接操作畫布、分圖層並製作像素動畫的創作工具。", year: "2026", tags: ["tools", "ai", "best"], roles: ["Development", "Design"], status: "R&D", visual: "canvas" },
   { id: "storyboard", order: 4, no: "04", title: "Storyboard Viewer", note: "A structured storyboard workflow from JSON generation to on-set review.", description: "我把 AI 分鏡生成、JSON 鏡頭資料與現場瀏覽工具整理成同一套 workflow，減少找圖、對鏡號與版本更新的時間。", year: "2026", tags: ["tools", "ai"], roles: ["Development", "Design"], status: "Released", visual: "shards" },
   { id: "premiere-plugin", order: 5, no: "05", title: "Premiere Pro Production Tools", note: "I build small tools that remove friction from production and post workflows.", description: "以 JSX Runner 為基礎，開發場記 metadata 匯入、sequence turnover 與其他 Premiere Pro 製片流程工具。", year: "2026", tags: ["tools", "visual"], roles: ["Development", "Design"], status: "In Development" },
-  { id: "ai-concept-design", order: 6, no: "06", title: "AI Concept Design", note: "I find the look, then refine and control it.", description: "以 Midjourney 建立美學方向，再透過 ComfyUI 做後續控制與調整的概念設計研究。", year: "2025—26", tags: ["ai", "visual"], roles: ["Design", "Direction"], status: "R&D", visual: "concept" },
+  { id: "ai-concept-design", order: 6, no: "06", title: "AI Concept Design", note: "I find the look, then refine and control it.", description: "以 Midjourney 建立美學方向，再透過 ComfyUI 做後續控制與調整的概念設計研究。", year: "2025—26", tags: ["ai", "visual"], roles: ["Design", "Direction"], status: "R&D", thumbnail: "/images/ai-concept-design/場景1.jpg" },
   { id: "dune-recreation", order: 3, no: "03", title: "Dune: Part Two VFX Recreation", note: "I recreated the film's explosive scale through compositing and CG character work.", description: "以《Dune: Part Two》的爆炸場景為目標進行 VFX recreation，主要在 After Effects 建立爆炸、沙塵、光線與畫面整合，人物則在 Blender 中製作。", year: "2024", tags: ["cg"], roles: ["CG", "Compositing"], status: "R&D", thumbnail: "/images/dune-recreation/poster.jpg" },
   { id: "m-mission", order: 1, bestOrder: 4, no: "01", title: "M Mission", note: "I directed and built a broadcast title sequence from concept to final delivery.", description: "在 Moonshine Studio 實習期間完成的 TV series title sequence。我提出的概念經內部審查後獲選，並由我擔任 Director 與 Visual Lead，參與從概念到實際製作的完整流程；片中的主要 shader 也由我製作。", year: "2023", tags: ["cg", "best"], roles: ["Direction", "CG", "Design", "Shader Design"], status: "Released", thumbnail: "/images/m-mission/thumbnail.png" },
   { id: "blinking-bullet", order: 1, no: "01", title: "Blinking Bullet", note: "A VR war correspondent game where the camera replaces the gun.", description: "玩家以戰地記者的身分進入戰場，用相機記錄事件；拍攝內容會進入虛構新聞平台，並影響後續敘事與結局。", year: "2024", tags: ["game"], roles: ["Direction", "CG", "Development", "Design"], status: "Released", visual: "beam" },
@@ -140,10 +140,17 @@ function Home({ go }) {
       <button className="text-link" onClick={() => go("/about")}>ABOUT ME <span>→</span></button><VectorScene type="beam" />
     </div>
     <div className="section-dashboard">
-      <div className="dashboard-head"><span>/ SELECTED DIRECTIONS</span><span>CHOOSE A FIELD</span></div>
-      <div className="section-grid">{sections.map(section => <button className={`section-entry section-${section.slug}`} key={section.slug} onClick={() => go(`/works/${section.slug}`)}>
-        <div className="section-copy"><small>{section.no}</small><h2>{section.label}</h2><p>{section.text}</p><b>ENTER ↗</b></div><VectorScene type={section.visual} />
-      </button>)}</div>
+      <div className="portfolio-interface">
+        <div className="interface-top"><strong>PORTFOLIO INDEX</strong><span>6 DIRECTIONS</span><b>ONLINE</b></div>
+        <div className="interface-rail"><span>VIEW</span><b>GRID</b><b>INDEX</b><b>ABOUT</b><i>2026</i></div>
+        <div className="interface-main">
+          <div className="dashboard-head"><span>/ SELECTED DIRECTIONS</span><span>CHOOSE A FIELD</span></div>
+          <div className="section-grid">{sections.map(section => <button className={`section-entry section-${section.slug}`} key={section.slug} onClick={() => go(`/works/${section.slug}`)}>
+            <div className="section-copy"><small>{section.no}</small><h2>{section.label}</h2><p>{section.text}</p><b>ENTER ↗</b></div><VectorScene type={section.visual} />
+          </button>)}</div>
+        </div>
+        <div className="interface-timeline"><span>INDEX</span><i /><i /><i /><i /><i /><i /><b>00:06</b></div>
+      </div>
     </div>
   </section><Footer /></main>;
 }

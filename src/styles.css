@@ -698,3 +698,36 @@ footer .footer-cta{justify-self:center}footer .social-links{justify-self:end}foo
   .about-profile{min-height:0;padding:42px 6vw;grid-template-columns:1fr;grid-template-rows:auto 430px auto;row-gap:26px}.about-profile>span{grid-column:1}.about-profile .about-portrait{min-height:0}.about-profile dl{align-self:start}
   .compact-works .work-card>.graphic-timeline{height:245px}.graphic-timeline-images{grid-template-columns:1fr 1fr}.graphic-timeline-images img:nth-child(3){display:none}.graphic-timeline-foot{grid-template-columns:20px 1fr 1fr}.graphic-timeline-foot b:nth-of-type(3){display:none}
 }
+
+/* 2026-07-20 interface homepage, concept framing, and legibility pass */
+.section-dashboard{padding:clamp(14px,1.4vw,24px);background:#050607}
+.portfolio-interface{height:100%;min-height:0;display:grid;grid-template-columns:74px minmax(0,1fr);grid-template-rows:46px minmax(0,1fr) 48px;border:1px solid rgba(255,255,255,.18);background:#08090a;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.interface-top{grid-column:1/-1;padding:0 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);font:500 13px DM Mono,monospace;letter-spacing:.08em}.interface-top span{color:var(--muted)}.interface-top b{justify-self:end;color:var(--blue);font-weight:500}
+.interface-rail{grid-row:2;padding:16px 10px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line);color:var(--muted);font:400 13px DM Mono,monospace;letter-spacing:.05em}.interface-rail>span{padding-bottom:12px;border-bottom:1px solid var(--line)}.interface-rail b{padding:8px 6px;border:1px solid transparent;font-weight:400}.interface-rail b:first-of-type{border-color:rgba(128,167,255,.55);color:#fff;background:#0d121c}.interface-rail i{margin-top:auto;font-style:normal;color:rgba(255,255,255,.36)}
+.interface-main{min-width:0;min-height:0;display:grid;grid-template-rows:46px minmax(0,1fr)}
+.interface-main .dashboard-head{height:46px;padding:0 18px;border-bottom:1px solid var(--line);font-size:13px}
+.interface-main .section-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.interface-main .section-entry{border-color:rgba(255,255,255,.1)}
+.interface-main .section-copy{padding:15px 18px}.interface-main .section-copy small{font-size:13px}.interface-main .section-copy h2{margin:9px 0 auto;font-size:clamp(25px,2.15vw,39px)}.interface-main .section-copy p{max-width:310px;margin-top:8px;font-size:13px;line-height:1.45}.interface-main .section-copy b{right:15px;bottom:13px;font-size:13px}
+.interface-main .section-entry .vector-scene{inset:0 0 0 55%;opacity:.34;filter:saturate(.2)}.interface-main .section-entry:hover .vector-scene{filter:saturate(.45) brightness(1.25)}
+.interface-timeline{grid-column:1/-1;padding:0 16px;display:grid;grid-template-columns:64px repeat(6,1fr) 54px;gap:5px;align-items:center;border-top:1px solid var(--line);color:var(--muted);font:400 13px DM Mono,monospace}.interface-timeline i{height:10px;background:#263149;border-left:2px solid var(--blue)}.interface-timeline i:nth-of-type(even){background:#20242c}.interface-timeline b{justify-self:end;font-weight:400}
+
+.compact-works .work-card:has(img[src*="ai-concept-design"]) img{object-fit:cover;object-position:center}
+.concept-real-gallery .concept-placeholder-3 img,.concept-real-gallery .concept-placeholder-4 img,.concept-real-gallery .concept-placeholder-5 img{object-position:center top}
+
+/* Important information stays readable at roughly 10pt or larger. */
+.site-header .brand,.site-header nav button,.site-header nav a,footer,.micro-label,.dashboard-head,.page-intro>span,.about-profile>span,
+.work-card-copy>span,.work-card-copy aside,.work-card-copy small,.section-nav button,.works-heading>span,.works-heading p,.back-link,
+.archive-heading>span,.archive-facts span,.archive-gallery figcaption,.concept-heading>span,.concept-method span,.concept-gallery-head>span,.concept-ending>span,
+.concept-placeholder span,.graphic-timeline-head,.graphic-timeline-track,.graphic-timeline-foot,.pt-heading>span,.pt-facts span,.pt-copy>span,.pt-shotlog header>span,.pt-turnover header>span,.pt-note>span,
+.contact-kicker,.contact-status span,.contact-location span,.contact-email span,.contact-links span,.lightbox-close{font-size:13px}
+.work-card-copy p,.work-card-copy aside,.section-copy p,.about-profile dt,.about-profile dd{font-size:13px}
+small,figcaption,.archive-process figcaption small{font-size:13px!important}
+.premiere-ui-compact,.premiere-ui-compact .premiere-log p{font-size:12px}
+
+@media(max-width:900px){
+  .section-dashboard{padding:12px}.portfolio-interface{min-height:730px}.interface-main .section-grid{grid-template-rows:repeat(3,220px)}
+}
+@media(max-width:560px){
+  .portfolio-interface{grid-template-columns:1fr;grid-template-rows:44px minmax(0,1fr) 44px}.interface-rail{display:none}.interface-main{grid-column:1}.interface-main .section-grid{grid-template-columns:1fr;grid-template-rows:repeat(6,190px)}.interface-timeline{grid-template-columns:48px repeat(6,1fr) 42px;padding:0 9px}.interface-top{padding:0 10px;font-size:12px}.interface-main .section-copy h2{font-size:34px}
+}
