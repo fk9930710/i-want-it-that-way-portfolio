@@ -7,31 +7,8 @@ import { sections } from "./data/navigation";
 import { conceptFrames } from "./data/conceptFrames";
 import { projects, archiveProjectDetails } from "./data/projects";
 import { ConceptVisual, GraphicTimelineVisual, OpenCanvasMedia, PremierePluginVisual, VectorScene } from "./components/ProjectVisuals";
+import { HomePage } from "./pages/HomePage";
 import "./styles.css?v=20260720-8";
-
-function Home({ go }) {
-  return <main className="home-shell"><section className="home-stage home-sections">
-    <div className="statement-panel home-identity">
-      <div className="home-name">I WANT IT THAT WAY</div>
-      <div className="micro-label">CG GENERALIST · BASED IN SEOUL</div>
-      <p className="home-summary">我跨越 CG、即時引擎、影像與 AI-assisted workflow，把想法做成畫面、動態與真正能使用的工具。</p>
-      <button className="text-link" onClick={() => go("/about")}>ABOUT ME <span>→</span></button><VectorScene type="beam" />
-    </div>
-    <div className="section-dashboard">
-      <div className="portfolio-interface">
-        <div className="interface-top"><strong>PORTFOLIO INDEX</strong><span>6 DIRECTIONS</span><b>ONLINE</b></div>
-        <div className="interface-rail"><span>VIEW</span><b>GRID</b><b>INDEX</b><b>ABOUT</b><i>2026</i></div>
-        <div className="interface-main">
-          <div className="dashboard-head"><span>/ SELECTED DIRECTIONS</span><span>CHOOSE A FIELD</span></div>
-          <div className="section-grid">{sections.map(section => <button className={`section-entry section-${section.slug}`} key={section.slug} onClick={() => go(`/works/${section.slug}`)}>
-            <div className="section-copy"><small>{section.no}</small><h2>{section.label}</h2><p>{section.text}</p><b>ENTER ↗</b></div><VectorScene type={section.visual} />
-          </button>)}</div>
-        </div>
-        <div className="interface-timeline"><span>INDEX</span><i /><i /><i /><i /><i /><i /><b>00:06</b></div>
-      </div>
-    </div>
-  </section><Footer /></main>;
-}
 
 function SectionNav({ active, go }) { return <nav className="section-nav" aria-label="Work sections">{sections.map(s => <button className={s.slug === active ? "active" : ""} key={s.slug} onClick={() => go(`/works/${s.slug}`)}><span>{s.no}</span>{s.label}</button>)}</nav>; }
 
@@ -221,6 +198,6 @@ function App() {
   const [language, setLanguage] = useState(getInitialLanguage);
   useEffect(() => window.localStorage.setItem("portfolio-language", language), [language]);
   useLayoutEffect(() => applyLocale(document.getElementById("root"), language), [language, route.page, route.section, route.id]);
-  return <><Header route={route} go={go} language={language} setLanguage={setLanguage} />{route.page === "home" ? <Home go={go} /> : route.page === "about" ? <About /> : route.page === "contact" ? <Contact /> : route.page === "project" ? <ProjectPage id={route.id} go={go} /> : <Works sectionSlug={route.section} go={go} />}</>;
+  return <><Header route={route} go={go} language={language} setLanguage={setLanguage} />{route.page === "home" ? <HomePage go={go} /> : route.page === "about" ? <About /> : route.page === "contact" ? <Contact /> : route.page === "project" ? <ProjectPage id={route.id} go={go} /> : <Works sectionSlug={route.section} go={go} />}</>;
 }
 createRoot(document.getElementById("root")).render(<App />);

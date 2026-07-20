@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+The local development server is fixed to `http://127.0.0.1:5176`. It will fail instead of switching ports if 5176 is already occupied.
+
 ## Current structure
 
 - Editorial home page with the About preview as the largest block

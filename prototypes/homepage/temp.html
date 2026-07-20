@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage Prototype — I Want It That Way</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --surface: #111;
+      --ink: #f2f0ea;
+      --muted: #918f89;
+      --line: #292929;
+      --accent: #9db8ff;
+      --pad: clamp(20px, 3.2vw, 52px);
+      font-family: Arial, "Noto Sans TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); }
+    button, a { color: inherit; font: inherit; }
+    a { text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .mono {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    header {
+      height: 72px;
+      padding: 0 var(--pad);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand { font-weight: 700; letter-spacing: .13em; }
+    header nav { display: flex; gap: 34px; color: var(--muted); }
+    header nav a:first-child { color: var(--ink); }
+    .language { justify-self: end; border: 1px solid #555; border-radius: 999px; padding: 10px 12px; }
+
+    .hero {
+      height: calc(100svh - 72px);
+      min-height: 650px;
+      padding: var(--pad);
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(520px, 1.08fr);
+      gap: clamp(28px, 5vw, 88px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy { display: flex; flex-direction: column; justify-content: space-between; padding: 2vh 0 1vh; }
+    .hero-topline { display: flex; justify-content: space-between; color: var(--muted); }
+    .hero h1 {
+      margin: 5vh 0 28px;
+      font-size: clamp(64px, 7vw, 112px);
+      line-height: .82;
+      font-weight: 400;
+      letter-spacing: -.072em;
+      max-width: 900px;
+    }
+
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero-title-depth { will-change: transform; transform: translate3d(0, var(--title-parallax, 0), 0); }
+    .hero-intro { max-width: 570px; font-size: clamp(17px, 1.35vw, 23px); line-height: 1.55; font-weight: 300; }
+    .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; color: var(--muted); }
+    .hero-meta strong { display: block; color: var(--ink); font-size: 13px; margin-top: 7px; font-weight: 400; }
+
+    .category-showcase { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; border: 1px solid var(--line); }
+    .showcase-stage { position: relative; overflow: hidden; background: #151515; perspective: 900px; }
+    .showcase-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .65s ease; pointer-events: none; }
+    .showcase-slide.active { opacity: 1; pointer-events: auto; }
+    .showcase-slide img { width: 108%; height: 108%; margin: -4%; filter: saturate(.84); transform: translate3d(var(--image-x, 0), var(--image-y, 0), 0) scale(1.035); transition: filter .4s, opacity .4s; will-change: transform; }
+    .showcase-slide:hover img { filter: saturate(1); }
+    .showcase-slide::after { content: ""; position: absolute; inset: 38% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.9)); }
+    .showcase-caption { position: absolute; z-index: 2; left: clamp(20px, 3vw, 44px); right: clamp(20px, 3vw, 44px); bottom: clamp(20px, 3vw, 40px); display: flex; justify-content: space-between; align-items: end; transform: translate3d(var(--caption-x, 0), var(--caption-y, 0), 38px); will-change: transform; }
+    .showcase-caption h2 { margin: 8px 0 0; font-size: clamp(36px, 4.7vw, 78px); line-height: .92; font-weight: 400; letter-spacing: -.055em; }
+    .showcase-caption small { color: #cfcdc6; }
+    .showcase-caption .open-project { width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; display: grid; place-items: center; }
+
+    .category-rail { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); }
+    .category-tab { min-width: 0; padding: 18px 12px 16px; border-right: 1px solid var(--line); color: var(--muted); transition: color .2s, background .2s; }
+    .category-tab:last-child { border-right: 0; }
+    .category-tab span { display: block; color: #64635f; margin-bottom: 7px; }
+    .category-tab strong { font-size: 10px; font-weight: 400; letter-spacing: .06em; white-space: nowrap; }
+    .category-tab:hover, .category-tab.active { color: var(--ink); background: #181818; }
+    .category-tab.active span { color: var(--accent); }
+
+    .index { padding: 8vh var(--pad) 11vh; }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .section-head h2 { margin: 0; font-size: clamp(36px, 5vw, 76px); font-weight: 400; letter-spacing: -.055em; }
+
+    .discipline {
+      min-height: 126px;
+      display: grid;
+      grid-template-columns: 90px minmax(200px, .8fr) 1.25fr auto;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      transition: background .25s, padding .25s;
+    }
+
+    .discipline:hover { background: #101010; padding: 0 18px; }
+    .discipline .no { color: var(--accent); }
+    .discipline h3 { margin: 0; font-size: clamp(28px, 3.2vw, 52px); font-weight: 400; letter-spacing: -.045em; }
+    .discipline p { color: var(--muted); line-height: 1.55; max-width: 540px; }
+    .discipline b { font-weight: 400; font-size: 22px; }
+
+    .selected { padding: 0 var(--pad) 11vh; }
+    .selected-head { display: flex; align-items: end; justify-content: space-between; padding-bottom: 25px; }
+    .selected-head h2 { margin: 0; font-size: clamp(40px, 6vw, 90px); line-height: .9; font-weight: 400; letter-spacing: -.06em; }
+    .selected-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .project { min-width: 0; }
+    .project-image { aspect-ratio: 4 / 5; overflow: hidden; background: #151515; }
+    .project-image img { transition: transform .6s; }
+    .project:hover img { transform: scale(1.025); }
+    .project-copy { padding: 17px 0 26px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .project-copy h3 { margin: 0; font-size: 20px; font-weight: 400; }
+    .project-copy span { color: var(--muted); }
+
+    footer {
+      min-height: 240px;
+      padding: 40px var(--pad);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      align-items: end;
+    }
+
+    footer h2 { margin: 0; font-size: clamp(44px, 7vw, 112px); line-height: .86; font-weight: 400; letter-spacing: -.06em; }
+    footer h2 span { color: var(--accent); }
+    .footer-links { display: flex; justify-content: flex-end; gap: 28px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      header { grid-template-columns: 1fr auto; }
+      header nav { display: none; }
+      .hero { height: auto; grid-template-columns: 1fr; }
+      .category-showcase { min-height: 72vh; }
+      .selected-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      header { height: 64px; }
+      .brand { font-size: 9px; }
+      .hero { min-height: auto; padding-top: 36px; }
+      .hero h1 { margin: 62px 0 30px; font-size: clamp(60px, 20vw, 84px); }
+      .hero-intro { font-size: 16px; }
+      .hero-meta { margin-top: 44px; }
+      .category-showcase { min-height: 590px; grid-template-rows: minmax(0, 1fr) auto; }
+      .showcase-caption h2 { font-size: 37px; }
+      .category-rail { grid-template-columns: repeat(3, 1fr); }
+      .category-tab { padding: 13px 10px; border-top: 1px solid var(--line); }
+      .category-tab:nth-child(-n+3) { border-top: 0; }
+      .category-tab:nth-child(3) { border-right: 0; }
+      .section-head { grid-template-columns: 1fr; gap: 20px; }
+      .discipline { grid-template-columns: 42px 1fr auto; gap: 10px; min-height: 98px; }
+      .discipline p { display: none; }
+      .discipline h3 { font-size: 27px; }
+      .selected-head span { display: none; }
+      .selected-grid { grid-template-columns: 1fr; }
+      .project-image { aspect-ratio: 4 / 3; }
+      footer { min-height: 300px; grid-template-columns: 1fr; gap: 70px; }
+      .footer-links { justify-content: flex-start; flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand mono" href="#top">I WANT IT THAT WAY</a>
+    <nav class="mono" aria-label="Primary navigation"><a href="#works">WORKS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+    <span class="language mono">EN · ZH · KR</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <div>
+          <div class="hero-topline mono"><span>CG GENERALIST</span><span>SEOUL · 2026</span></div>
+          <h1 class="hero-title-depth">I WANT<br /><span>IT THAT</span><br />WAY.</h1>
+        </div>
+        <div>
+          <p class="hero-intro">我跨越 CG、即時引擎、電影與 AI-assisted workflow，把概念推進成畫面、動態，以及真正能投入製作的工具。</p>
+          <div class="hero-meta mono"><div>FOCUS<strong>CG · FILM · REAL-TIME</strong></div><div>AVAILABLE FOR<strong>CREATIVE COLLABORATION</strong></div></div>
+        </div>
+      </div>
+
+      <div class="category-showcase" aria-label="Featured work by category">
+        <div class="showcase-stage">
+          <article class="showcase-slide active" data-category="best"><img src="/images/opencanvas/macbook-mockup.jpg" alt="OpenCanvas displayed on a laptop" /><div class="showcase-caption"><div><small class="mono">BEST SELECTION · CREATIVE TOOL</small><h2>OpenCanvas</h2></div><a class="open-project" href="/project/opencanvas" aria-label="Open OpenCanvas project">↗</a></div></article>
+          <article class="showcase-slide" data-category="cg"><img src="/images/m-mission/thumbnail.png" alt="M Mission title sequence" /><div class="showcase-caption"><div><small class="mono">CG · TITLE SEQUENCE</small><h2>M Mission</h2></div><a class="open-project" href="/project/m-mission" aria-label="Open M Mission project">↗</a></div></article>
+          <article class="showcase-slide" data-category="tools"><img src="/images/opengrade/opengrade-laptop-mockup.jpg" alt="OpenGrade displayed on a laptop" /><div class="showcase-caption"><div><small class="mono">APPS / TOOLS · AI GRADING</small><h2>OpenGrade</h2></div><a class="open-project" href="/project/opengrade" aria-label="Open OpenGrade project">↗</a></div></article>
+          <article class="showcase-slide" data-category="game"><img src="/images/blinking-bullet/gameplay-camera.png" alt="Blinking Bullet gameplay" /><div class="showcase-caption"><div><small class="mono">GAME · VR EXPERIENCE</small><h2>Blinking Bullet</h2></div><a class="open-project" href="/project/blinking-bullet" aria-label="Open Blinking Bullet project">↗</a></div></article>
+          <article class="showcase-slide" data-category="visual"><img src="/images/mark/frame-01.png" alt="Still from the short film MARK" /><div class="showcase-caption"><div><small class="mono">VISUAL · SHORT FILM</small><h2>MARK</h2></div><a class="open-project" href="/project/mark" aria-label="Open MARK project">↗</a></div></article>
+          <article class="showcase-slide" data-category="ai"><img src="/images/ai-video-generation/frame-01.png" alt="Rolls-Royce AI Brand Film" /><div class="showcase-caption"><div><small class="mono">AI · BRAND FILM</small><h2>Rolls-Royce<br />Brand Film</h2></div><a class="open-project" href="/project/ai-video-generation" aria-label="Open AI Brand Film project">↗</a></div></article>
+        </div>
+        <nav class="category-rail" aria-label="Portfolio categories">
+          <a class="category-tab active mono" data-target="best" href="/works/best"><span>00</span><strong>BEST</strong></a>
+          <a class="category-tab mono" data-target="cg" href="/works/cg"><span>01</span><strong>CG</strong></a>
+          <a class="category-tab mono" data-target="tools" href="/works/tools"><span>02</span><strong>TOOLS</strong></a>
+          <a class="category-tab mono" data-target="game" href="/works/game"><span>03</span><strong>GAME</strong></a>
+          <a class="category-tab mono" data-target="visual" href="/works/visual"><span>04</span><strong>VISUAL</strong></a>
+          <a class="category-tab mono" data-target="ai" href="/works/ai"><span>05</span><strong>AI</strong></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="index" id="works">
+      <div class="section-head"><span class="mono">/ PORTFOLIO INDEX</span><h2>Choose a field.</h2></div>
+      <a class="discipline" href="#selected"><span class="no mono">00</span><h3>Best Selection</h3><p>最能代表我跨領域工作方式的四個核心專案。</p><b>↗</b></a>
+      <a class="discipline" href="#selected"><span class="no mono">01</span><h3>CG</h3><p>3D、Look Development、Shader、環境與合成。</p><b>↗</b></a>
+      <a class="discipline" href="#selected"><span class="no mono">02</span><h3>Apps / Tools</h3><p>為真實製作問題開發可以理解、修改與使用的工具。</p><b>↗</b></a>
+      <a class="discipline" href="#selected"><span class="no mono">03</span><h3>Game</h3><p>Unreal Engine、互動敘事、即時空間與遊戲實驗。</p><b>↗</b></a>
+      <a class="discipline" href="#selected"><span class="no mono">04</span><h3>Visual</h3><p>短片、剪輯、Motion Design 與平面視覺。</p><b>↗</b></a>
+      <a class="discipline" href="#selected"><span class="no mono">05</span><h3>AI</h3><p>把 AI 整合進前期、製作與後期，而不只接受生成結果。</p><b>↗</b></a>
+    </section>
+
+    <section class="selected" id="selected">
+      <div class="selected-head"><h2>Selected<br />works.</h2><span class="mono">2023—2026 · FOUR PROJECTS</span></div>
+      <div class="selected-grid">
+        <a class="project" href="#"><div class="project-image"><img src="/images/opencanvas/macbook-mockup.jpg" alt="OpenCanvas" /></div><div class="project-copy"><h3>OpenCanvas</h3><span class="mono">TOOLS · AI</span></div></a>
+        <a class="project" href="#"><div class="project-image"><img src="/images/mark/frame-01.png" alt="MARK" /></div><div class="project-copy"><h3>MARK</h3><span class="mono">FILM · AI</span></div></a>
+        <a class="project" href="#"><div class="project-image"><img src="/images/bite-back/presentation.png" alt="BITE BACK" /></div><div class="project-copy"><h3>BITE BACK</h3><span class="mono">DIRECTION</span></div></a>
+        <a class="project" href="#"><div class="project-image"><img src="/images/m-mission/thumbnail.png" alt="M Mission" /></div><div class="project-copy"><h3>M Mission</h3><span class="mono">CG · DESIGN</span></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>LET'S MAKE<br /><span>SOMETHING.</span></h2>
+    <div class="footer-links mono"><a href="mailto:tellmewhy1203@gmail.com">EMAIL ↗</a><a href="#">INSTAGRAM ↗</a><a href="#">GITHUB ↗</a></div>
+  </footer>
+  <script>
+    const showcase = document.querySelector('.category-showcase');
+    const stage = document.querySelector('.showcase-stage');
+    const heroTitle = document.querySelector('.hero-title-depth');
+    const slides = [...document.querySelectorAll('.showcase-slide')];
+    const tabs = [...document.querySelectorAll('.category-tab')];
+    let current = 0;
+    let timer;
+    let pointerX = 0;
+    let pointerY = 0;
+    let renderedX = 0;
+    let renderedY = 0;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, itemIndex) => slide.classList.toggle('active', itemIndex === current));
+      tabs.forEach((tab, itemIndex) => tab.classList.toggle('active', itemIndex === current));
+    }
+
+    function restartCarousel() {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => showSlide(current + 1), 4800);
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('mouseenter', () => showSlide(index));
+      tab.addEventListener('focus', () => showSlide(index));
+    });
+
+    showcase.addEventListener('mouseenter', () => window.clearInterval(timer));
+    showcase.addEventListener('mouseleave', restartCarousel);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    stage.addEventListener('pointermove', event => {
+      if (reducedMotion.matches) return;
+      const bounds = stage.getBoundingClientRect();
+      pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+      pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      pointerX = 0;
+      pointerY = 0;
+    });
+
+    function renderDepth() {
+      renderedX += (pointerX - renderedX) * .075;
+      renderedY += (pointerY - renderedY) * .075;
+      stage.style.setProperty('--image-x', `${renderedX * -12}px`);
+      stage.style.setProperty('--image-y', `${renderedY * -10}px`);
+      stage.style.setProperty('--caption-x', `${renderedX * 7}px`);
+      stage.style.setProperty('--caption-y', `${renderedY * 5}px`);
+
+      if (!reducedMotion.matches) {
+        const titleShift = Math.min(window.scrollY, window.innerHeight) * .12;
+        heroTitle.style.setProperty('--title-parallax', `${titleShift}px`);
+      }
+      window.requestAnimationFrame(renderDepth);
+    }
+
+    renderDepth();
+    restartCarousel();
+  </script>
+</body>
+</html>
