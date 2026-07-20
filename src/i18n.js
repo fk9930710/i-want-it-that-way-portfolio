@@ -160,6 +160,8 @@ const ui = {
   "EMAIL ME": ["EMAIL ME", "이메일"], INSTAGRAM: ["INSTAGRAM", "인스타그램"], GITHUB: ["GITHUB", "깃허브"], "BASED IN": ["BASED IN", "거주지"], "AVAILABLE FOR": ["AVAILABLE FOR", "협업 가능 분야"],
   "LET'S MAKE SOMETHING ↗": ["LET'S MAKE SOMETHING ↗", "함께 만들어 봅시다 ↗"], "/ PROFILE": ["/ PROFILE", "/ 프로필"],
   "A short self-hosted study—no external video platform required.": ["A short self-hosted study—no external video platform required.", "외부 영상 플랫폼 없이 포트폴리오에서 직접 재생하는 짧은 VFX 작업입니다."],
+  "/ FULL FILM": ["/ FULL FILM", "/ 전체 영화"], "/ VFX BREAKDOWN": ["/ VFX BREAKDOWN", "/ VFX 브레이크다운"], "/ MUSIC VIDEO": ["/ MUSIC VIDEO", "/ 뮤직비디오"],
+  "FULL FILM.": ["FULL FILM.", "전체 영화를."], "SEE HOW IT": ["SEE HOW IT", "제작 과정을"], "WAS BUILT.": ["WAS BUILT.", "확인하세요."], "MUSIC VIDEO.": ["MUSIC VIDEO.", "뮤직비디오를."],
   "4-second VFX study · Self-hosted directly in this portfolio.": ["4-second VFX study · Self-hosted directly in this portfolio.", "4초 VFX 스터디 · 포트폴리오에서 직접 재생"],
   "I directed a short film and built a production system around it.": ["I directed a short film and built a production system around it.", "단편영화를 연출하고 그 작품을 중심으로 제작 시스템을 구축했습니다."],
   "I let AI build an editable grading workflow with me.": ["I let AI build an editable grading workflow with me.", "AI와 함께 수정 가능한 그레이딩 워크플로를 만들었습니다."],

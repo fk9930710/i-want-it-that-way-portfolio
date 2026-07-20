@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-07-20 — Project films
+
+- Added the complete *Clair de Lune* film and its VFX breakdown as two separate embedded YouTube sections.
+- Added the *shēng dàn jìng mò chou* music video to its project page.
+
 ## 2026-07-20 — Homepage interface and readability
 
 - Confirmed that the deployable website lives in the standalone `i-want-it-that-way-portfolio` subproject rather than the outer portfolio-data workspace.
