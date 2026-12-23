@@ -145,6 +145,7 @@ const pairs = {
   "在 Grass Jelly 擔任導演組實習，跨越傳統攝影棚與虛擬製作環境參與現場流程，接觸專業器材、crew workflow 與大型影像製作。": ["A directing-department internship at Grass Jelly across traditional sets and virtual production, working with professional equipment, crew workflows, and large-scale production.", "Grass Jelly 연출부 인턴으로 전통 세트와 virtual production 현장을 경험하며 전문 장비, crew workflow, 대규모 영상 제작에 참여했습니다."],
   "2023 年於 Grass Jelly 擔任導演組實習，在傳統 set 與 virtual production 環境之間協助導演組與現場拍攝流程。": ["In 2023, I interned with the directing department at Grass Jelly, supporting on-set work across traditional sets and virtual production.", "2023년 Grass Jelly 연출부 인턴으로 전통 set와 virtual production 환경에서 연출부와 현장 촬영을 지원했습니다."],
   "這段經驗讓我直接理解大型製作如何分工、傳遞資訊、管理現場節奏，以及創意決策如何被轉化成可以執行的拍攝工作。": ["The experience taught me how large productions divide work, communicate information, manage on-set rhythm, and turn creative decisions into executable shooting plans.", "대규모 제작에서 업무를 나누고 정보를 전달하며 현장 리듬을 관리하고 창의적 결정을 실행 가능한 촬영으로 전환하는 과정을 직접 이해했습니다."],
+  "完整影片目前不公開，頁面保留片尾名單供確認製作分工。": ["The full film is not public at this time. The end credits are included to confirm production roles.", "본편은 현재 공개하지 않으며, 제작 역할을 확인할 수 있도록 엔딩 크레딧을 실었습니다."],
   "剪輯作品選集，聚焦節奏、表演與畫面連續性的建立。": ["An editing selection focused on rhythm, performance, and visual continuity.", "리듬, 연기, 화면의 연속성에 집중한 편집 작업 모음입니다."],
   "平面設計與視覺研究，包含版式、海報與圖像系統。": ["Graphic design and visual studies including layouts, posters, and image systems.", "레이아웃, 포스터, 이미지 시스템을 포함한 그래픽 디자인 및 비주얼 연구입니다."],
 

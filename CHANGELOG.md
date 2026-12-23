@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Corrections
+
+- Updated the *shēng dàn jìng mò chou* recognition to Vision Get Wild second-round selection.
+- Removed the dead Google Drive player from `Editing Selection`; the end credits stay on the page.
+
 ## 2026-07-20 — Project films
 
 - Added the complete *Clair de Lune* film and its VFX breakdown as two separate embedded YouTube sections.
